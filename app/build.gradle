@@ -229,8 +229,6 @@ dependencies {
     //test
     implementation 'androidx.test.espresso:espresso-idling-resource:3.4.0'
 
-    implementation 'com.fanjun:keeplive:1.1.22'
-
     implementation group: 'commons-io', name: 'commons-io', version: '2.10.0'
 
     implementation "com.microsoft.appcenter:appcenter-analytics:${appCenterSdkVersion}"
