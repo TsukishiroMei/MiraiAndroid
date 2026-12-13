@@ -6,9 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Process
-import com.fanjun.keeplive.KeepLive
-import com.fanjun.keeplive.config.ForegroundNotification
-import com.fanjun.keeplive.config.KeepLiveService
 import com.microsoft.appcenter.AppCenter
 import com.microsoft.appcenter.analytics.Analytics
 import com.microsoft.appcenter.crashes.Crashes
@@ -108,18 +105,7 @@ class BotApplication : Application() {
     }
 
     internal fun keepLive() {
-        val notification = ForegroundNotification("MiraiAndroid", "保活服务已启动", R.mipmap.ic_launcher)
         trace("start keepLive")
-        KeepLive.startWork(this, KeepLive.RunMode.ROGUE, notification, object : KeepLiveService {
-            override fun onWorking() {
-                startBotService()
-            }
-
-            override fun onStop() {
-                stopBotService()
-            }
-
-        })
     }
 
     internal fun startBotService() {
